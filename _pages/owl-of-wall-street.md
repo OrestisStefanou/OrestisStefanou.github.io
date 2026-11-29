@@ -13,7 +13,7 @@ It has two goals, and they carry equal weight:
 1. **Build a product that is useful** to people starting or continuing their investment journey.
 2. **Show, in public, how to build a tech product from scratch with AI.** Every decision, agent design, failure and cost gets written up here.
 
-<p class="notice">Status: the weekly insight pipeline wrote its first approved article (on the Anthropic IPO) after two dry runs. Articles are approved in the repository; where readers will see them is the next decision. A CTO agent now owns engineering. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
+<p class="notice">Status: the weekly insight pipeline wrote its first approved article (on the Anthropic IPO). The system design is decided, a small engineering team of agents is in place, and its first tool, a reader for large SEC filings, has shipped. The website and the advisor are next. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
 
 ## What it will offer
 
@@ -48,6 +48,8 @@ The staff are **Claude Code subagents**: one file per role, each with its own in
 
 Agents hand work to each other through files in the repository, never through hidden context. Every brief, draft, red-team report and fact-check is a versioned file, so every decision can be traced. The full design is in [Designing a company where every employee is a Claude Code subagent]({% post_url 2026-11-08-Owl-Of-Wall-Street-Org-Design %}).
 
+Engineering works the same way. A CTO agent designs the systems with me and records each decision; a backend engineer and a frontend engineer and designer build from task files I approve, and I merge every change. How that came about, and the system design behind it, is in [Building the office]({% post_url 2026-11-29-Owl-Of-Wall-Street-System-Design %}).
+
 ## The weekly insight
 
 {% include owl-weekly-v2.html %}
@@ -67,7 +69,7 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Advisor monetisation | Donations, freemium, or both. Payments get built; switching them on is a later decision |
 | Positioning | The advisors are clearly AI agents and are used at the user's own risk |
 | Internal agents | Claude Code subagents, shown by role only |
-| User-facing agents | Application code served by our API. Only the advisor has a name |
+| User-facing agents | Claude Code agents run by our own worker, reached through channels (Telegram first). Only the advisor has a name |
 | Model portfolios | Re-evaluated every quarter and when a fund changes; versioned |
 | Repository | Monorepo |
 | Rollout | Workflows run by hand first, automated after about four clean weeks |
@@ -80,14 +82,18 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Writing | Plain language: financial terms are allowed, but each is explained where it appears. Length is a guide, not a limit |
 | AI disclosure | Every article says it was written by AI agents running on Anthropic's Claude models, and approved by me |
 | Approval | Articles arrive as draft pull requests; my approval and merge put them on the record. Distribution to readers is still open |
-| Engineering | A CTO agent I work with directly; technical decisions are recorded as plain-language decision records |
+| Engineering | A CTO agent I work with directly, plus a backend engineer and a frontend engineer and designer. I approve each task before code is written and merge every change; technical decisions are recorded as plain-language decision records |
+| Website | A static site built with Astro. Agents write the content; a designer agent decides how it looks and cannot change what it says. Local until I decide to publish |
+| Data tools | `owl-data`, a command-line tool for the agents. Free public sources, cached, with the source of every value attached |
+| Where it runs | My own machine, the company's office. Downtime is acceptable |
+| Code | Private. Decisions and how the company is built are written up here |
 
 ## Roadmap
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0. Define | Product definition, org design, data sources | Done |
-| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: first article approved; website and publishing next |
+| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: first article approved; system design decided; data tools started; website next |
 | 2. Planning engine | ETF universes, model portfolios, goals-based probability engine | |
 | 3. Advisor beta | Telegram bot, onboarding, goals, memory; closed beta | |
 | 4. Public launch | Track Record, The Team page, public advisor, payments behind a switch | |
