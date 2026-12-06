@@ -13,7 +13,7 @@ It has two goals, and they carry equal weight:
 1. **Build a product that is useful** to people starting or continuing their investment journey.
 2. **Show, in public, how to build a tech product from scratch with AI.** Every decision, agent design, failure and cost gets written up here.
 
-<p class="notice">Status: the weekly insight pipeline wrote its first approved article (on the Anthropic IPO). The system design is decided, a small engineering team of agents is in place, and its first tool, a reader for large SEC filings, has shipped. The website and the advisor are next. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
+<p class="notice">Status: three weekly insights approved and published in the repository (W47 to W49). The engineering team of agents has shipped the data tools (SEC filings, daily prices, ETF facts and holdings) and the website, which runs locally with its own design and logo. The advisor is next. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
 
 ## What it will offer
 
@@ -21,9 +21,9 @@ Everything is aimed at beginner and intermediate investors, anywhere in the worl
 
 | Product | What it is | Price |
 |---|---|---|
-| **Learn** | A curriculum of educational articles, from compounding to portfolio construction | Free, always |
+| **Education** | A curriculum of educational articles, from compounding to portfolio construction | Free, always |
 | **Insights** | One themed market insight a week: what happened, why it matters, and what it means for long-term investors (the house view) | Free, always |
-| **Track Record** | A public record of every house view, its review date, what would change it, and whether it was held or changed, misses included | Free, always |
+| **Track Record** | A public record of every house view, its review date, what would change it, and whether it was held or changed, misses included. Until there are enough views for a page, each insight carries its own track record section | Free, always |
 | **AI advisor** | A personal advisor on Telegram that turns your goals into a named ETF portfolio | Free to start; donations or a premium tier later |
 
 Every article will come with a short animated video: the week's market moves in a minute, or a concept like compounding made visual. Every number in a video comes from the same data as the article and is fact-checked the same way.
@@ -48,7 +48,7 @@ The staff are **Claude Code subagents**: one file per role, each with its own in
 
 Agents hand work to each other through files in the repository, never through hidden context. Every brief, draft, red-team report and fact-check is a versioned file, so every decision can be traced. The full design is in [Designing a company where every employee is a Claude Code subagent]({% post_url 2026-11-08-Owl-Of-Wall-Street-Org-Design %}).
 
-Engineering works the same way. A CTO agent designs the systems with me and records each decision; a backend engineer and a frontend engineer and designer build from task files I approve, and I merge every change. How that came about, and the system design behind it, is in [Building the office]({% post_url 2026-11-29-Owl-Of-Wall-Street-System-Design %}).
+Engineering works the same way. A CTO agent designs the systems with me and records each decision; a backend engineer and a frontend engineer and designer build from task files I approve, and I merge every change. How that came about, and the system design behind it, is in [Building the office]({% post_url 2026-11-29-Owl-Of-Wall-Street-System-Design %}). How the team did on its first five tasks is in [The engineering team's first week]({% post_url 2026-12-06-Owl-Of-Wall-Street-Engineering-Week %}).
 
 ## The weekly insight
 
@@ -82,9 +82,9 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Writing | Plain language: financial terms are allowed, but each is explained where it appears. Length is a guide, not a limit |
 | AI disclosure | Every article says it was written by AI agents running on Anthropic's Claude models, and approved by me |
 | Approval | Articles arrive as draft pull requests; my approval and merge put them on the record. Distribution to readers is still open |
-| Engineering | A CTO agent I work with directly, plus a backend engineer and a frontend engineer and designer. I approve each task before code is written and merge every change; technical decisions are recorded as plain-language decision records |
-| Website | A static site built with Astro. Agents write the content; a designer agent decides how it looks and cannot change what it says. Local until I decide to publish |
-| Data tools | `owl-data`, a command-line tool for the agents. Free public sources, cached, with the source of every value attached |
+| Engineering | A CTO agent I work with directly, plus a backend engineer and a frontend engineer and designer. I approve each task before code is written and merge every change; technical decisions are recorded as plain-language decision records. Anything a reader sees gets a design round with options before it is built |
+| Website | A static site built with Astro. Agents write the content; a designer agent decides how it looks and cannot change what it says. Sections: Home, Insights and Education. Local until I decide to publish |
+| Data tools | `owl-data`, a command-line tool for the agents: SEC filings, daily prices checked against a second source, and ETF facts and holdings. Free public sources, fetched on demand within each source's limits, cached, with the source of every value attached. The agents' weekly data gaps decide what gets built next |
 | Where it runs | My own machine, the company's office. Downtime is acceptable |
 | Code | Private. Decisions and how the company is built are written up here |
 
@@ -93,7 +93,7 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Phase | Scope | Status |
 |---|---|---|
 | 0. Define | Product definition, org design, data sources | Done |
-| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: first article approved; system design decided; data tools started; website next |
+| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: three weekly insights approved; data tools and website built (local); educational articles next |
 | 2. Planning engine | ETF universes, model portfolios, goals-based probability engine | |
 | 3. Advisor beta | Telegram bot, onboarding, goals, memory; closed beta | |
 | 4. Public launch | Track Record, The Team page, public advisor, payments behind a switch | |
