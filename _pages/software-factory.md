@@ -6,6 +6,8 @@ permalink: /software-factory/
 description: "How I run coding agents from a rough brief to a monitored production change, with an engineer deciding at exactly two points, and a weekly measurement that makes the whole loop better over time."
 ---
 
+*Update, December 2026: the loop now runs itself between the two gates. [The software factory that wakes itself up]({% post_url 2026-12-12-Software-Factory-Autopilot %}) describes the event inbox, the dispatcher and the weekly backup.*
+
 Coding agents can write code faster than anyone can review it. Speed stopped being the hard part a while ago. The hard parts are knowing what to build, knowing that what was built is right, and knowing that it still works once it meets production.
 
 This factory is how I deal with those three. It is a set of agents, skills and workflows on top of Claude Code that takes a ticket from a rough brief to a monitored production change. The engineer makes two decisions along the way: **what to build**, and **whether it ships**. Everything between those two gates runs unattended, and everything after the second one is watched.

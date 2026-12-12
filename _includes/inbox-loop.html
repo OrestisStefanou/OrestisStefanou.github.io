@@ -1,0 +1,9 @@
+<div class="loop" role="img" aria-label="Timers, my approvals and reports from build sessions all become events in one inbox. A worker takes events off the inbox in two lanes. The fast lane is plain Python: it starts builds, sends notifications and cleans up after merges. The slow lane runs headless agent sweeps: the dispatcher, monitoring and triage. A long sweep never delays the fast lane.">
+  <span class="step">Timer</span><span class="arr">·</span>
+  <span class="step gate">My approval</span><span class="arr">·</span>
+  <span class="step">Build report</span><span class="arr">→</span>
+  <span class="step">Event inbox</span><span class="arr">→</span>
+  <span class="step">Fast lane <small>start build, notify, clean up</small></span><span class="arr">|</span>
+  <span class="step">Slow lane <small>dispatch, monitor, triage</small></span>
+  <span class="back">↺ every run ends by writing an event back: a result, a notification, or nothing at all</span>
+</div>
