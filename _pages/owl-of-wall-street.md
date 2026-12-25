@@ -13,7 +13,7 @@ It has two goals, and they carry equal weight:
 1. **Build a product that is useful** to people starting or continuing their investment journey.
 2. **Show, in public, how to build a tech product from scratch with AI.** Every decision, agent design, failure and cost gets written up here.
 
-<p class="notice">Status: three weekly insights approved and published in the repository (W47 to W49). The engineering team of agents has shipped the data tools (SEC filings, daily prices, ETF facts and holdings) and the website, which runs locally with its own design and logo. The advisor is next. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
+<p class="notice">Status: five weekly insights approved and published in the repository (W47 to W51). The engineering team of agents has shipped the data tools (SEC filings, daily prices, ETF facts and holdings) and the website, which runs locally with its own design and logo. A test version of the advisor answers on Telegram from its own virtual machine, with me as its only user; it remembers facts and looks up prices, and gives no advice yet. This page is updated as the project moves. The <a href="#the-series">series below</a> covers each step in depth.</p>
 
 ## What it will offer
 
@@ -39,6 +39,8 @@ It follows **goals-based wealth management**. Most advice starts from a risk sco
 - **The fund universe follows where you live.** EU residents get UCITS ETFs; US residents get US-listed ETFs. The asset mix is the same, the funds differ.
 - **Code does the maths, the model explains it.** Probabilities and allocations come from a deterministic engine. The language model never invents a number.
 - **Stock picking is allowed, within limits.** It lives in a small satellite next to the ETF core, so the plan stays intact.
+
+A test version is running: it answers on Telegram, remembers a goal and looks up prices with their date and source. How it was built, what a message costs and how it is kept safe is in [Giving an AI advisor its own computer]({% post_url 2026-12-25-Owl-Of-Wall-Street-Advisor-Own-Computer %}).
 
 ## How the company runs
 
@@ -70,6 +72,9 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Positioning | The advisors are clearly AI agents and are used at the user's own risk |
 | Internal agents | Claude Code subagents, shown by role only |
 | User-facing agents | Claude Code agents run by our own worker, reached through channels (Telegram first). Only the advisor has a name |
+| Advisor's memory | Whole conversations are stored, across channels; recent messages go into each reply and older ones can be searched. A retention limit and a way to delete a person's data are required before anyone but me uses it |
+| Advisor's confirmations | In normal conversation. Explicit confirmation only for things that are hard to undo |
+| Advisor's launch | With portfolios, built in steps: conversation and memory, planning engine, fund universes and model portfolios, onboarding |
 | Model portfolios | Re-evaluated every quarter and when a fund changes; versioned |
 | Repository | Monorepo |
 | Rollout | Workflows run by hand first, automated after about four clean weeks |
@@ -85,7 +90,7 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Engineering | A CTO agent I work with directly, plus a backend engineer and a frontend engineer and designer. I approve each task before code is written and merge every change; technical decisions are recorded as plain-language decision records. Anything a reader sees gets a design round with options before it is built |
 | Website | A static site built with Astro. Agents write the content; a designer agent decides how it looks and cannot change what it says. Sections: Home, Insights and Education. Local until I decide to publish |
 | Data tools | `owl-data`, a command-line tool for the agents: SEC filings, daily prices checked against a second source, and ETF facts and holdings. Free public sources, fetched on demand within each source's limits, cached, with the source of every value attached. The agents' weekly data gaps decide what gets built next |
-| Where it runs | My own machine, the company's office. Downtime is acceptable |
+| Where it runs | My own machine, the company's office. The advisor has its own virtual machine there, with its full set of tools inside a sandbox. Downtime is acceptable |
 | Code | Private. Decisions and how the company is built are written up here |
 
 ## Roadmap
@@ -93,9 +98,9 @@ I decide twice: which theme to write about, and whether the finished piece ships
 | Phase | Scope | Status |
 |---|---|---|
 | 0. Define | Product definition, org design, data sources | Done |
-| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: three weekly insights approved; data tools and website built (local); educational articles next |
+| 1. Content engine | Research and editorial agents, website, first educational articles, weekly insights | **In progress**: five weekly insights approved; data tools and website built (local); educational articles next |
 | 2. Planning engine | ETF universes, model portfolios, goals-based probability engine | |
-| 3. Advisor beta | Telegram bot, onboarding, goals, memory; closed beta | |
+| 3. Advisor beta | Telegram bot, onboarding, goals, memory; closed beta | **Started**: test version running on Telegram; conversation and memory next |
 | 4. Public launch | Track Record, The Team page, public advisor, payments behind a switch | |
 
 ## The series
