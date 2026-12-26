@@ -1,5 +1,5 @@
 <figure class="diagram">
-<svg viewBox="0 0 720 430" role="img" aria-label="Org chart. At the top, the founder: CEO and editor-in-chief, the only human. Below, the Chief of Staff, which is the main Claude Code session running workflows. It coordinates five departments of Claude Code subagents: Research Desk with Market Analyst, Macro Economist and ETF Strategist; Investment Committee with CIO and Risk Officer; Editorial and Compliance with Editor and Fact-Checker; Education with Educator; Engineering with CTO. Separately, the product, built as application code served by an API: the advisor persona and a memory manager. The product reads model portfolios from the Research Desk, read-only.">
+<svg viewBox="0 0 720 430" role="img" aria-label="Org chart. At the top, the founder: CEO and editor-in-chief, the only human. Below, the Chief of Staff, which is the main Claude Code session running workflows. It coordinates five departments of Claude Code subagents: Research Desk with Market Analyst, Macro Economist and ETF Strategist; Investment Committee with CIO and Risk Officer; Editorial and Compliance with Editor and Fact-Checker; Education with Educator; Engineering with CTO{% if include.engineers %}, Backend Engineer and Frontend Engineer{% endif %}. Separately, the product, built as application code served by an API: the advisor persona and a memory manager. The product reads model portfolios from the Research Desk, read-only.">
 <defs><marker id="owl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
 
 <rect class="dg-core" x="270" y="20" width="180" height="50" rx="6"/>
@@ -45,6 +45,10 @@
 <rect class="dg-box" x="572" y="202" width="128" height="120" rx="6"/>
 <text class="dg-b" x="584" y="224">Engineering</text>
 <text class="dg-sm" x="584" y="266">CTO</text>
+{%- if include.engineers %}
+<text class="dg-sm" x="584" y="283">Backend Engineer</text>
+<text class="dg-sm" x="584" y="300">Frontend Engineer</text>
+{%- endif %}
 
 <path class="dg-line dg-dash" d="M84,322 V362" marker-end="url(#owl-ah)"/>
 <text class="dg-sm" x="94" y="347">model portfolios, read-only</text>
@@ -53,5 +57,5 @@
 <text class="dg-b" x="360" y="385" text-anchor="middle">AI advisor on Telegram</text>
 <text class="dg-sm" x="360" y="403" text-anchor="middle">named advisor persona · memory manager · goals-based planning engine</text>
 </svg>
-<figcaption>One human, one orchestrating session, nine subagents in five departments. The product is separate code that only reads what the company publishes.</figcaption>
+<figcaption>One human, one orchestrating session, {% if include.engineers %}eleven{% else %}nine{% endif %} subagents in five departments. The product is separate code that only reads what the company publishes.</figcaption>
 </figure>
