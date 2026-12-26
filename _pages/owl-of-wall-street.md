@@ -44,7 +44,7 @@ A test version is running: it answers on Telegram, remembers a goal and looks up
 
 ## How the company runs
 
-{% include owl-org.html %}
+{% include owl-org.html engineers=true %}
 
 The staff are **Claude Code subagents**: one file per role, each with its own instructions, tools and model. A subagent cannot call another subagent, so nobody manages anybody. Instead, the main Claude Code session plays **Chief of Staff**: it runs written workflows that call the agents in order and stop where I need to decide.
 

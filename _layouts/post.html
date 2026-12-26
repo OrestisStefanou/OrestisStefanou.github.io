@@ -5,7 +5,7 @@ layout: base
 {%- assign minutes = words | divided_by: site.words_per_minute | at_least: 1 -%}
 <article class="article">
   <header class="article-head">
-    <a class="mono back-link" href="/writing/">← Writing</a>
+    <a class="mono back-link" href="/writing/">Back to all writing</a>
     <h1>{{ page.title }}</h1>
     {%- if page.description %}
     <p class="dek">{{ page.description }}</p>
@@ -14,7 +14,7 @@ layout: base
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>
       <span>{{ minutes }} min read</span>
       {%- if page.tags.size > 0 %}
-      <span>{{ page.tags | join: " · " }}</span>
+      <span>{{ page.tags | join: ", " }}</span>
       {%- endif %}
     </p>
     {%- if page.superseded_by %}
@@ -25,6 +25,6 @@ layout: base
 {{ content }}
   </div>
   <footer class="article-foot">
-    <a class="cta" href="/writing/">More writing →</a>
+    <a class="cta" href="/writing/">More writing</a>
   </footer>
 </article>

@@ -4,11 +4,11 @@ Personal site of Orestis Stefanou: homepage, case studies, engineering posts and
 
 | Path | What |
 |---|---|
-| `index.html` | Homepage |
+| `index.html` | Homepage. The team on the pitch is listed at the top of the file |
 | `_pages/software-factory.md` | Case study at `/software-factory/` |
 | `_pages/writing.html` | Post archive at `/writing/` |
 | `_pages/investpal.html` | InvestPal product page at `/investpal/` (standalone, own CSS and JS) |
-| `_posts/` | Posts. `featured: true` puts a post on the homepage |
+| `_posts/` | Posts. The homepage links to two of them by hand |
 | `_layouts/` | `base`, `post`, `page`, `redirect` |
 | `assets/css/site.css` | All site styles, light and dark |
 
